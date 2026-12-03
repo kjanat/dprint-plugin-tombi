@@ -42,15 +42,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
-name = "android_system_properties"
-version = "0.1.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-dependencies = [
- "libc",
-]
-
-[[package]]
 name = "anstream"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -107,12 +98,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
-name = "autocfg"
-version = "1.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-
-[[package]]
 name = "bit-set"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -158,32 +143,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
-name = "cc"
-version = "1.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
-dependencies = [
- "find-msvc-tools",
- "shlex",
-]
-
-[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
-
-[[package]]
-name = "chrono"
-version = "0.4.45"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
-dependencies = [
- "iana-time-zone",
- "num-traits",
- "serde",
- "windows-link 0.2.1",
-]
 
 [[package]]
 name = "clap"
@@ -236,12 +199,6 @@ name = "const-oid"
 version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
-
-[[package]]
-name = "core-foundation-sys"
-version = "0.8.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
 
 [[package]]
 name = "cpufeatures"
@@ -393,12 +350,6 @@ dependencies = [
  "regex-automata",
  "regex-syntax",
 ]
-
-[[package]]
-name = "find-msvc-tools"
-version = "0.1.16"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
 
 [[package]]
 name = "foldhash"
@@ -558,30 +509,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
 dependencies = [
  "typenum",
-]
-
-[[package]]
-name = "iana-time-zone"
-version = "0.1.65"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470"
-dependencies = [
- "android_system_properties",
- "core-foundation-sys",
- "iana-time-zone-haiku",
- "js-sys",
- "log",
- "wasm-bindgen",
- "windows-core",
-]
-
-[[package]]
-name = "iana-time-zone-haiku"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f"
-dependencies = [
- "cc",
 ]
 
 [[package]]
@@ -777,13 +704,64 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
+name = "jiff"
+version = "0.2.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "175dc66334db3b9ab9985bf8b61cfed50dc16d20964bb47f9e479adcae984a7f"
+dependencies = [
+ "jiff-core",
+ "jiff-static",
+ "jiff-tzdb-platform",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link 0.2.1",
+]
+
+[[package]]
+name = "jiff-core"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e599b80292e597019b8b3e392de3f4bea2959ddfb8c7dff60e035e9e311a2c1b"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-static"
+version = "0.2.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7b1af7547d47354bc438d797e3854601bde8f8d185780c5ba4ab27afa54f1ba"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "jiff-tzdb"
+version = "0.1.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0980fca2cc272465bd60e82397607ba9f33add9e48defd77923301bbd03808f2"
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "875a5a69ac2bab1a891711cf5eccbec1ce0341ea805560dcd90b7a2e925132e8"
+dependencies = [
+ "jiff-tzdb",
+]
+
+[[package]]
 name = "js-sys"
 version = "0.3.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a"
 dependencies = [
  "cfg-if",
- "futures-util",
  "wasm-bindgen",
 ]
 
@@ -850,15 +828,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "num-traits"
-version = "0.2.19"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
-dependencies = [
- "autocfg",
-]
-
-[[package]]
 name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -910,6 +879,21 @@ name = "pin-project-lite"
 version = "0.2.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+
+[[package]]
+name = "portable-atomic"
+version = "1.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
+
+[[package]]
+name = "portable-atomic-util"
+version = "0.2.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10ab3eb7f3becc3a1cbc4f2c6f20267996cfc1a6467a873763411b136a122715"
+dependencies = [
+ "portable-atomic",
+]
 
 [[package]]
 name = "potential_utf"
@@ -1144,7 +1128,7 @@ dependencies = [
 [[package]]
 name = "serde_tombi"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "dirs",
  "itertools 0.14.0",
@@ -1174,7 +1158,7 @@ dependencies = [
 [[package]]
 name = "serde_tombi_macros"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -1192,12 +1176,6 @@ dependencies = [
  "cpufeatures",
  "digest",
 ]
-
-[[package]]
-name = "shlex"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "signal-hook-registry"
@@ -1331,7 +1309,7 @@ dependencies = [
 [[package]]
 name = "tombi-accessor"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "itertools 0.14.0",
  "tombi-hashmap",
@@ -1343,7 +1321,7 @@ dependencies = [
 [[package]]
 name = "tombi-ast"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "tombi-date-time",
  "tombi-text",
@@ -1353,7 +1331,7 @@ dependencies = [
 [[package]]
 name = "tombi-ast-syntax"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "itertools 0.14.0",
  "thiserror",
@@ -1368,7 +1346,7 @@ dependencies = [
 [[package]]
 name = "tombi-cache"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "dirs",
  "log",
@@ -1380,7 +1358,7 @@ dependencies = [
 [[package]]
 name = "tombi-comment-directive"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "serde",
  "thiserror",
@@ -1395,7 +1373,7 @@ dependencies = [
 [[package]]
 name = "tombi-comment-directive-serde"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "serde",
  "tombi-ast-syntax",
@@ -1408,7 +1386,7 @@ dependencies = [
 [[package]]
 name = "tombi-comment-directive-store"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "tokio",
  "tombi-schema-store",
@@ -1418,7 +1396,7 @@ dependencies = [
 [[package]]
 name = "tombi-config"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "schemars",
  "serde",
@@ -1433,9 +1411,9 @@ dependencies = [
 [[package]]
 name = "tombi-date-time"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
- "chrono",
+ "jiff",
  "serde",
  "thiserror",
 ]
@@ -1443,7 +1421,7 @@ dependencies = [
 [[package]]
 name = "tombi-diagnostic"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "nu-ansi-term",
  "serde",
@@ -1453,7 +1431,7 @@ dependencies = [
 [[package]]
 name = "tombi-document"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "itertools 0.14.0",
  "serde",
@@ -1470,7 +1448,7 @@ dependencies = [
 [[package]]
 name = "tombi-document-tree"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "tombi-accessor",
  "tombi-date-time",
@@ -1480,9 +1458,8 @@ dependencies = [
 [[package]]
 name = "tombi-document-tree-syntax"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
- "chrono",
  "itertools 0.14.0",
  "thiserror",
  "tombi-accessor",
@@ -1499,7 +1476,7 @@ dependencies = [
 [[package]]
 name = "tombi-formatter"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "itertools 0.14.0",
  "log",
@@ -1526,7 +1503,7 @@ dependencies = [
 [[package]]
 name = "tombi-fs"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "dirs",
  "glob",
@@ -1536,7 +1513,7 @@ dependencies = [
 [[package]]
 name = "tombi-future"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "futures",
  "tokio",
@@ -1545,7 +1522,7 @@ dependencies = [
 [[package]]
 name = "tombi-hashmap"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "ahash",
  "indexmap",
@@ -1554,7 +1531,7 @@ dependencies = [
 [[package]]
 name = "tombi-json"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "itertools 0.14.0",
  "serde",
@@ -1569,7 +1546,7 @@ dependencies = [
 [[package]]
 name = "tombi-json-lexer"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "memchr",
  "tombi-json-syntax",
@@ -1579,12 +1556,12 @@ dependencies = [
 [[package]]
 name = "tombi-json-syntax"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 
 [[package]]
 name = "tombi-json-value"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "serde",
  "tombi-hashmap",
@@ -1593,7 +1570,7 @@ dependencies = [
 [[package]]
 name = "tombi-lexer"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "memchr",
  "tombi-ast-syntax",
@@ -1604,7 +1581,7 @@ dependencies = [
 [[package]]
 name = "tombi-parser"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "drop_bomb",
  "itertools 0.14.0",
@@ -1619,7 +1596,7 @@ dependencies = [
 [[package]]
 name = "tombi-regex"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "fancy-regex",
 ]
@@ -1627,7 +1604,7 @@ dependencies = [
 [[package]]
 name = "tombi-schema-store"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "bytes",
  "futures",
@@ -1660,7 +1637,7 @@ dependencies = [
 [[package]]
 name = "tombi-schema-type"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "schemars",
  "serde",
@@ -1669,7 +1646,7 @@ dependencies = [
 [[package]]
 name = "tombi-severity-level"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "schemars",
  "serde",
@@ -1678,7 +1655,7 @@ dependencies = [
 [[package]]
 name = "tombi-text"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "log",
  "memchr",
@@ -1690,7 +1667,7 @@ dependencies = [
 [[package]]
 name = "tombi-toml-text"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "thiserror",
  "tombi-toml-version",
@@ -1699,7 +1676,7 @@ dependencies = [
 [[package]]
 name = "tombi-toml-version"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "clap",
  "schemars",
@@ -1709,7 +1686,7 @@ dependencies = [
 [[package]]
 name = "tombi-uri"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "percent-encoding",
  "serde",
@@ -1719,7 +1696,7 @@ dependencies = [
 [[package]]
 name = "tombi-validator"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "addr",
  "email_address",
@@ -1750,7 +1727,7 @@ dependencies = [
 [[package]]
 name = "tombi-version-sort"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "itertools 0.14.0",
 ]
@@ -1758,7 +1735,7 @@ dependencies = [
 [[package]]
 name = "tombi-x-keyword"
 version = "0.0.0-dev"
-source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.2-headless#7f6fbca3e26d7523eecc8ba4f15b1903f10c8b24"
+source = "git+https://github.com/kjanat/tombi?branch=dprint%2Fv1.11.4-headless#d5c4935d3dd1ecb6ca23511e5f5cdf385f7554a2"
 dependencies = [
  "schemars",
  "serde",
@@ -1944,41 +1921,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "windows-core"
-version = "0.62.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
-dependencies = [
- "windows-implement",
- "windows-interface",
- "windows-link 0.2.1",
- "windows-result",
- "windows-strings",
-]
-
-[[package]]
-name = "windows-implement"
-version = "0.60.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "windows-interface"
-version = "0.59.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "windows-link"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1989,24 +1931,6 @@ name = "windows-link"
 version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
-
-[[package]]
-name = "windows-result"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
-dependencies = [
- "windows-link 0.2.1",
-]
-
-[[package]]
-name = "windows-strings"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
-dependencies = [
- "windows-link 0.2.1",
-]
 
 [[package]]
 name = "windows-sys"
