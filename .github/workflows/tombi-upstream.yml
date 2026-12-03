@@ -1,8 +1,12 @@
 name: Tombi upstream
+run-name: ${{ inputs.beepboop_title || github.workflow }}
 
 on:
   schedule: [{ cron: "0 6 * * 1" }]
   workflow_dispatch:
+    inputs:
+      beepboop_execution_id: { type: string }
+      beepboop_title: { type: string }
 
 permissions: { contents: read }
 
@@ -18,6 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false, ref: "${{ github.event.repository.default_branch }}" }
+      - uses: kjanat/beepboop/actions/begin@v1
+        if: inputs.beepboop_execution_id != ''
+        with: { execution-id: "${{ inputs.beepboop_execution_id }}" }
       - name: Select the newest fork branch
         id: version
         run: python3 scripts/tombi-upstream.py select
