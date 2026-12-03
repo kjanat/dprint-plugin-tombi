@@ -53,13 +53,13 @@ rewriting, import stubbing, or copied formatter in this repository.
 
 ## Updating
 
-Beepboop opens an issue when a new version of `tombi` is published to npm.
-
 Prefer upstream non-browser feature support when it becomes available. Until
 then, rebase this small portability delta onto the chosen upstream release, and
-push it as `dprint/vX.Y.Z-headless`. The scheduled `Tombi upstream` workflow
-opens a PR through the Beepboop App with the six Tombi dependencies,
-`Cargo.lock`, and generated `schema.json`. You can also run it manually.
+push it as `dprint/vX.Y.Z-headless`. When the fork's `Tombi headless branch`
+workflow succeeds, Beepboop dispatches `Tombi upstream`. The fork must be
+connected to the same Beepboop installation. The updater opens a PR with the
+six Tombi dependencies, `Cargo.lock`, and generated `schema.json`. Its weekly
+schedule also picks up branches pushed manually; you can dispatch it yourself.
 The updater checks that all six dependencies use one fork branch, then verifies
 that Cargo resolves the selected fork commit and that it descends from the
 matching upstream release tag. The PR links the exact fork diff for review.
