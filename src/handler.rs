@@ -96,6 +96,7 @@ impl SyncPluginHandler<Configuration> for TombiPluginHandler {
             config_schema_url: SCHEMA_URL.into(),
             update_url: Some(UPDATE_URL.into()),
             supports_range_formatting: false,
+            skip_stable_format: false,
         }
     }
 
