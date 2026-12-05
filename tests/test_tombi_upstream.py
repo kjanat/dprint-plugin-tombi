@@ -107,3 +107,25 @@ class TombiUpdaterTest(unittest.TestCase):
             self.assertEqual(upstream_base(current, descendant, fork=repository, upstream=repository), base)
             with self.assertRaisesRegex(ValueError, "does not descend from upstream"):
                 upstream_base(current, unrelated, fork=repository, upstream=repository)
+
+class TombiReleasePlanTests(unittest.TestCase):
+    plan = staticmethod(runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/tombi-release.py"))["plan"])
+
+    def test_a_later_push_still_releases_the_unpublished_engine(self):
+        self.assertEqual(self.plan("0.2.1", [(0, 2, 1)], "0.2.1", {second}, {first}),
+                         {"tag": "0.2.2", "bump": True})
+
+    def test_already_published_engine_does_not_release(self):
+        self.assertIsNone(self.plan("0.2.2", [(0, 2, 2)], "0.2.1", {second}, {second}))
+
+    def test_first_release_uses_manifest_version(self):
+        self.assertEqual(self.plan(None, [], "0.2.1", {second}, set()),
+                         {"tag": "0.2.1", "bump": False})
+
+    def test_an_existing_unpublished_tag_is_not_reused(self):
+        self.assertEqual(self.plan("0.2.1", [(0, 2, 1), (0, 2, 2)], "0.2.1", {second}, {first}),
+                         {"tag": "0.2.3", "bump": True})
+
+    def test_missing_engine_pin_is_a_failure(self):
+        with self.assertRaisesRegex(ValueError, "No pinned Tombi revision"):
+            self.plan("0.2.1", [(0, 2, 1)], "0.2.1", set(), {first})
