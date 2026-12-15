@@ -1,10 +1,8 @@
 name: Release
 run-name: ${{ inputs.beepboop_title || github.event.head_commit.message || github.ref_name }}
 
-# A pushed tag is released as it is. A push to master that updates Tombi (the
-# resolved Tombi commit in Cargo.lock) is released as the next
-# patch version: the first release is the version in Cargo.toml. A temporary
-# branch gives CI the version-bump commit. The release job tags it after CI.
+# Master pushes reconcile the pinned Tombi revision with the last published
+# stable release. A temporary branch pins the candidate before its build.
 on:
   workflow_dispatch:
     inputs:
@@ -13,7 +11,6 @@ on:
   push:
     tags: ["[0-9]+.[0-9]+.[0-9]+"]
     branches: [master]
-    paths: [Cargo.toml, Cargo.lock]
 permissions: { contents: read }
 concurrency: { group: release, cancel-in-progress: false }
 jobs:
@@ -22,9 +19,9 @@ jobs:
     timeout-minutes: 20
     permissions: { contents: read, id-token: write }
     outputs:
-      tag: ${{ steps.tag.outputs.tag }}
-      sha: ${{ steps.candidate.outputs.sha || steps.tag.outputs.sha }}
-      candidate: ${{ steps.tag.outputs.candidate }}
+      tag: ${{ steps.reserve.outputs.tag || steps.tag.outputs.tag }}
+      sha: ${{ steps.candidate.outputs.sha || steps.reserve.outputs.source || steps.tag.outputs.sha }}
+      candidate: ${{ steps.reserve.outputs.candidate }}
       draft: ${{ steps.beepboop.outputs.context && fromJSON(steps.beepboop.outputs.context).draftRelease.id || '' }}
     steps:
       - name: Read the approved Beepboop release
@@ -38,15 +35,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-          ref: ${{ github.event_name == 'workflow_dispatch' && fromJSON(steps.beepboop.outputs.context).sourceSha || github.sha }}
-      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87
-        if: github.event_name == 'push' && github.ref_type == 'branch'
-        with: { toolchain: stable }
+          ref: ${{ github.event_name == 'workflow_dispatch' && fromJSON(steps.beepboop.outputs.context).sourceSha || github.ref_type == 'branch' && github.ref_name || github.sha }}
       - name: The tag to release
         id: tag
+        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
         shell: python
         env:
-          BEFORE: ${{ github.event.before }}
           BEEPBOOP_VERSION: ${{ github.event_name == 'workflow_dispatch' && fromJSON(steps.beepboop.outputs.context).version || '' }}
           BEEPBOOP_SOURCE: ${{ github.event_name == 'workflow_dispatch' && fromJSON(steps.beepboop.outputs.context).sourceSha || '' }}
         run: |
@@ -60,22 +54,11 @@ jobs:
               return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
 
 
-          def output(tag, candidate=""):
+          def output(tag):
               with open(os.environ["GITHUB_OUTPUT"], "a") as file:
                   file.write(f"tag={tag}\n")
                   if tag:
-                      file.write(f"sha={git('rev-parse', 'HEAD').strip()}\ncandidate={candidate}\n")
-
-
-          def tombi_revisions(revision):
-              lock = tomllib.loads(git("show", f"{revision}:Cargo.lock"))
-              commits = set()
-              for package in lock["package"]:
-                  source = package.get("source", "")
-                  match = re.fullmatch(r"git\+https://github\.com/kjanat/tombi(?:\?[^#]*)?#([0-9a-f]{40})", source)
-                  if match:
-                      commits.add(match.group(1))
-              return sorted(commits)
+                      file.write(f"sha={git('rev-parse', 'HEAD').strip()}\n")
 
 
           if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
@@ -94,62 +77,80 @@ jobs:
               output(os.environ["GITHUB_REF_NAME"])
               raise SystemExit(0)
 
-          before, after = tombi_revisions(os.environ["BEFORE"]), tombi_revisions("HEAD")
-          if before == after:
-              print("Tombi isn't updated, so there's nothing to release")
-              output("")
-              raise SystemExit(0)
-          print(f"Tombi updated: {before} -> {after}")
-
-          with open("Cargo.toml", "rb") as manifest:
-              current = tomllib.load(manifest)["package"]["version"]
-          tags = [tag for tag in git("tag", "--list").split() if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", tag)]
-          if tags:
-              major, minor, patch = max(tuple(int(part) for part in tag.split(".")) for tag in tags)
-              version = f"{major}.{minor}.{patch + 1}"
-          else:
-              version = current
-
-
-          def bump(path, pattern):
-              with open(path, encoding="utf-8", newline="") as file:
-                  text = file.read()
-              text, count = re.subn(
-                  pattern + re.escape(current) + r'(")',
-                  lambda match: match.group(1) + version + match.group(2),
-                  text,
-                  count=1,
-                  flags=re.MULTILINE,
-              )
-              if count != 1:
-                  raise SystemExit(f"No version to bump in {path}")
-              with open(path, "w", encoding="utf-8", newline="") as file:
-                  file.write(text)
-
-
-          candidate = ""
-          if version != current:
-              # Keep the manifest's alignment and regenerate the derived files.
-              bump("Cargo.toml", r'^(version\s*=\s*")')
-              subprocess.run(["cargo", "update", "--workspace"], check=True)
-              subprocess.run(["cargo", "run", "--locked", "--bin", "generate-schema", "--features", "schema"], check=True)
-              candidate = f"release-candidate/{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
-          output(version, candidate)
+      - name: Check for an unpublished Tombi update
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          plan=$(python3 scripts/tombi-release.py)
+          if [[ "$plan" != null ]]; then echo "update=true" >> "$GITHUB_OUTPUT"; fi
       - uses: kjanat/beepboop/actions/token@v1
-        if: steps.tag.outputs.candidate != ''
+        if: steps.pending.outputs.update == 'true'
         id: bot
         with: { permission-contents: write }
+      - name: Reserve a candidate on the current master
+        if: steps.pending.outputs.update == 'true'
+        id: reserve
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: |
+          candidate="release-candidate/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for attempt in 1 2 3; do
+            git fetch --tags origin refs/heads/master
+            git switch --detach FETCH_HEAD
+            plan=$(python3 scripts/tombi-release.py)
+            if [[ "$plan" == null ]]; then exit 0; fi
+            source=$(git rev-parse HEAD)
+            if gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/heads/$candidate" -f sha="$source" --silent; then
+              printf 'candidate=%s\nsource=%s\n' "$candidate" "$source" >> "$GITHUB_OUTPUT"
+              jq -r '"tag=\(.tag)\nbump=\(.bump)"' <<< "$plan" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            remote=$(git ls-remote --exit-code origin refs/heads/master)
+            if [[ "${remote%%$'\t'*}" == "$source" ]]; then
+              echo '::error::GitHub rejected the candidate for the current master'
+              exit 1
+            fi
+            echo "master moved while reserving the candidate; retrying from its new head (attempt $attempt)"
+          done
+          echo '::error::master kept moving while reserving the candidate'
+          exit 1
+      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87
+        if: steps.reserve.outputs.bump == 'true'
+        with: { toolchain: stable }
+      - name: Prepare the new package version
+        if: steps.reserve.outputs.bump == 'true'
+        env:
+          VERSION: ${{ steps.reserve.outputs.tag }}
+        shell: python
+        run: |
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          path = Path("Cargo.toml")
+          contents, count = re.subn(
+              r'(?m)^(version\s*=\s*")[0-9]+\.[0-9]+\.[0-9]+(")',
+              lambda match: match[1] + os.environ["VERSION"] + match[2],
+              path.read_text(), count=1,
+          )
+          if count != 1:
+              raise SystemExit("Cannot update package version")
+          path.write_text(contents)
+          subprocess.run(["cargo", "update", "--workspace"], check=True)
+          subprocess.run(["cargo", "run", "--locked", "--bin", "generate-schema", "--features", "schema"], check=True)
       - name: Create the signed release candidate as Beepboop
-        if: steps.tag.outputs.candidate != ''
+        if: steps.reserve.outputs.bump == 'true'
         id: candidate
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
-          CANDIDATE: ${{ steps.tag.outputs.candidate }}
-          SOURCE_SHA: ${{ steps.tag.outputs.sha }}
-          VERSION: ${{ steps.tag.outputs.tag }}
+          CANDIDATE: ${{ steps.reserve.outputs.candidate }}
+          SOURCE_SHA: ${{ steps.reserve.outputs.source }}
+          VERSION: ${{ steps.reserve.outputs.tag }}
         run: |
-          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
-            -f ref="refs/heads/$CANDIDATE" -f sha="$SOURCE_SHA" --silent
           sha=$(jq -n --arg repo "$GITHUB_REPOSITORY" --arg ref "refs/heads/$CANDIDATE" \
             --arg parent "$SOURCE_SHA" --arg version "$VERSION" \
             --rawfile manifest Cargo.toml --rawfile lock Cargo.lock --rawfile schema schema.json '
